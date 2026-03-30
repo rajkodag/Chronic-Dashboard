@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chronos AI — Indian Patient Management</title>
+    
+    <!-- External Fonts & Chart Library -->
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;1,9..144,300&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app-container">
+    <!-- NAVIGATION SIDEBAR -->
+    <aside class="sidebar">
+        <div class="logo">Chronos <span>AI Health</span></div>
+        <nav>
+            <div class="nav-item active" id="btn-dash" onclick="switchView('dashboard')">
+                <span class="nav-icon">📊</span> Dashboard
+            </div>
+            <div class="nav-item" id="btn-labs" onclick="switchView('labs')">
+                <span class="nav-icon">🧪</span> Lab Reports
+            </div>
+            <div class="nav-item" id="btn-meds" onclick="switchView('meds')">
+                <span class="nav-icon">💊</span> Medications
+            </div>
+            <hr class="nav-divider">
+            <div class="nav-item action-btn" onclick="openPatientDrawer()">
+                <span class="nav-icon">👤</span> Switch Patient
+            </div>
+        </nav>
+        
+        <div class="sidebar-footer">
+            <p>Location: Mumbai Hub</p>
+            <p class="status-indicator">● AI Core Online</p>
+        </div>
+    </aside>
+
+    <!-- MAIN INTERFACE -->
+    <main class="main-content">
+        <header class="top-header">
+            <div class="patient-profile">
+                <div class="avatar" id="avatarCircle">AS</div>
+                <div class="patient-text">
+                    <h2 id="disp-name">Arjun Sharma</h2>
+                    <p id="disp-meta">62y • New Delhi • Patient ID: #IND-9021</p>
+                </div>
+            </div>
+            <div id="clock">00:00:00</div>
+        </header>
+
+        <!-- VIEW: DASHBOARD -->
+        <section id="view-dashboard" class="view active">
+            <div class="kpi-grid">
+                <div class="kpi-card">
+                    <label>GLUCOSE</label>
+                    <div class="kpi-val" id="k-gluc">--</div>
+                    <span>mg/dL</span>
+                </div>
+                <div class="kpi-card">
+                    <label>BLOOD PRESSURE</label>
+                    <div class="kpi-val" id="k-bp">--</div>
+                    <span>mmHg</span>
+                </div>
+                <div class="kpi-card">
+                    <label>HEART RATE</label>
+                    <div class="kpi-val" id="k-hr">--</div>
+                    <span>bpm</span>
+                </div>
+                <div class="kpi-card">
+                    <label>SPO2</label>
+                    <div class="kpi-val" id="k-spo2">--</div>
+                    <span>% Oxygen</span>
+                </div>
+            </div>
+
+            <div class="viz-container">
+                <div class="panel chart-panel">
+                    <h3>Predictive Glucose Trend (Next 12h)</h3>
+                    <div class="chart-box"><canvas id="glucoseChart"></canvas></div>
+                </div>
+                <div class="panel score-panel">
+                    <h3>Health Index</h3>
+                    <div id="risk-list"></div>
+                    <div class="total-score">
+                        <small>OVERALL SCORE</small>
+                        <div id="healthScore">--</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- VIEW: LAB REPORTS -->
+        <section id="view-labs" class="view">
+            <div class="panel">
+                <h3 class="panel-title">Interactive Lab Investigations</h3>
+                <table class="report-table" id="lab-table">
+                    <thead>
+                        <tr>
+                            <th>PARAMETER</th>
+                            <th>RESULT</th>
+                            <th>REFERENCE</th>
+                            <th>EVALUATION</th>
+                        </tr>
+                    </thead>
+                    <tbody><!-- Dynamic --></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- VIEW: MEDICATIONS -->
+        <section id="view-meds" class="view">
+            <h3 class="panel-title">Active Medication Schedule</h3>
+            <div id="medication-list">
+                <!-- Dynamic Med Cards -->
+            </div>
+        </section>
+
+        <!-- PERSISTENT AI INSIGHT -->
+        <div class="ai-intelligence-bar">
+            <div class="ai-glow"></div>
+            <div class="ai-msg">
+                <strong>AI CLINICAL ADVISOR:</strong>
+                <p id="ai-text">Initializing diagnostic scan...</p>
+            </div>
+        </div>
+    </main>
+</div>
+
+<!-- SWITCH PATIENT DRAWER -->
+<div id="patientDrawer" class="drawer">
+    <div class="drawer-header">
+        <h3>Switch Patient</h3>
+        <button onclick="closePatientDrawer()">✕</button>
+    </div>
+    <div class="drawer-content" id="patient-directory">
+        <!-- Directory items added by JS -->
+    </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
